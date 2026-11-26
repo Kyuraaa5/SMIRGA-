@@ -1,0 +1,13 @@
+{
+  "name": "smartirrigation-gateway",
+  "version": "1.0.0",
+  "description": "TCP JSON to WebSocket/HTTP gateway for SmartIrrigation",
+  "main": "gateway.js",
+  "scripts": {
+    "start": "node gateway.js",
+    "dev": "node --watch gateway.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}
