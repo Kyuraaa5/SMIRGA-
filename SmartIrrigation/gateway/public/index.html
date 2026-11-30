@@ -3,345 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1118">
-  <title>SmartIrrigation — Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+  <meta name="theme-color" content="#091722">
+  <title>SmartIrrigation — Overview</title>
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" data-page="dashboard">
-        <span class="brand-mark"><i class="bi bi-droplet-half"></i></span>
-        <span><strong>smart<span>irrigation</span></strong><small>GROW SMARTER</small></span>
-      </a>
-      <div class="side-label">WORKSPACE</div>
-      <nav class="nav flex-column app-nav">
-        <a class="nav-link active" href="#dashboard" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Overview</span><kbd>01</kbd></a>
-        <a class="nav-link" href="#monitoring" data-page="monitoring"><i class="bi bi-activity"></i><span>Monitoring</span><kbd>02</kbd></a>
-        <a class="nav-link" href="#irrigation" data-page="irrigation"><i class="bi bi-moisture"></i><span>Irrigation control</span><kbd>03</kbd></a>
-        <a class="nav-link" href="#schedule" data-page="schedule"><i class="bi bi-calendar-week"></i><span>Schedules</span><kbd>04</kbd></a>
-        <a class="nav-link" href="#devices" data-page="devices"><i class="bi bi-cpu"></i><span>Devices</span><kbd>05</kbd></a>
-        <a class="nav-link" href="#history" data-page="history"><i class="bi bi-clock-history"></i><span>History & logs</span><kbd>06</kbd></a>
-      </nav>
-      <div class="side-label mt-4">PREFERENCES</div>
-      <nav class="nav flex-column app-nav">
-        <a class="nav-link" href="#settings" data-page="settings"><i class="bi bi-sliders"></i><span>Settings</span></a>
-        <a class="nav-link" href="#help" data-page="help"><i class="bi bi-life-preserver"></i><span>Help center</span></a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="mini-weather">
-          <div class="weather-icon"><i class="bi bi-cloud-sun"></i></div>
-          <div><small>FIELD CONDITIONS <span class="demo-pill">DEMO</span></small><strong>28°C <span>Partly cloudy</span></strong></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" data-page="overview">
+      <span class="brand-mark"><i class="bi bi-droplet-half"></i></span>
+      <span><strong>smartirrigation</strong><small>GROW SMARTER</small></span>
+    </a>
+    <div class="nav-caption">MENU</div>
+    <nav class="app-nav">
+      <a href="#overview" data-page="overview" class="nav-link active"><i class="bi bi-grid-1x2-fill"></i><span>Overview</span></a>
+      <a href="#monitoring" data-page="monitoring" class="nav-link"><i class="bi bi-activity"></i><span>Monitoring</span></a>
+      <a href="#pump" data-page="pump" class="nav-link"><i class="bi bi-power"></i><span>Kontrol Pompa</span></a>
+      <a href="#devices" data-page="devices" class="nav-link"><i class="bi bi-cpu"></i><span>Perangkat</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="plant-mark"><i class="bi bi-flower1"></i></div>
+      <strong>SMART IRRIGATION</strong>
+      <small>ESP32 · IoT MONITORING</small>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="menuToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+      <div class="breadcrumb"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="crumbTitle">Overview</strong></div>
+      <div class="topbar-right">
+        <span class="connection-badge offline" id="connectionStatus"><span class="dot"></span><span id="connectionText">Menunggu Gateway</span></span>
+        <span class="wifi-indicator" title="Status jaringan"><i class="bi bi-wifi"></i></span>
+        <span class="top-date" id="topDate">SmartIrrigation · ESP32</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- OVERVIEW -->
+      <section class="page-view active" id="page-overview">
+        <div class="page-title">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> SMART IRRIGATION SYSTEM</div>
+            <h1>System <em>Overview</em></h1>
+            <p>Pantau kondisi tanaman dan kendalikan penyiraman secara real-time.</p>
+          </div>
+          <span class="live-label" id="dataMode"><span class="dot"></span> MENUNGGU DATA SENSOR</span>
         </div>
-        <div class="profile-row">
-          <div class="avatar">SI</div><div class="profile-copy"><strong>Smart Garden</strong><small>Local workspace</small></div>
-          <button class="icon-btn" aria-label="Profile options"><i class="bi bi-three-dots"></i></button>
+
+        <div class="overview-layout">
+          <div class="main-column">
+            <div class="sensor-cards">
+              <article class="sensor-card soil-card">
+                <div class="card-icon"><i class="bi bi-flower1"></i></div>
+                <div class="card-label">Kelembapan Tanah <small>Soil Moisture</small></div>
+                <strong class="sensor-value" id="overviewSoil">--<span>%</span></strong>
+                <div class="progress-track"><span id="overviewSoilBar"></span></div>
+                <small class="sensor-foot" id="overviewSoilStatus">Menunggu pembacaan</small>
+              </article>
+              <article class="sensor-card temp-card">
+                <div class="card-icon"><i class="bi bi-thermometer-half"></i></div>
+                <div class="card-label">Suhu Udara <small>Temperature</small></div>
+                <strong class="sensor-value" id="overviewTemp">--<span>°C</span></strong>
+                <div class="progress-track"><span id="overviewTempBar"></span></div>
+                <small class="sensor-foot">DHT22</small>
+              </article>
+              <article class="sensor-card humidity-card">
+                <div class="card-icon"><i class="bi bi-droplet"></i></div>
+                <div class="card-label">Kelembapan Udara <small>Air Humidity</small></div>
+                <strong class="sensor-value" id="overviewHumidity">--<span>%</span></strong>
+                <div class="progress-track"><span id="overviewHumidityBar"></span></div>
+                <small class="sensor-foot">DHT22</small>
+              </article>
+            </div>
+
+            <article class="panel overview-chart-panel">
+              <div class="panel-heading">
+                <div><span class="panel-icon green"><i class="bi bi-bar-chart-line-fill"></i></span><div><h2>Grafik Kelembapan Tanah</h2><small>Riwayat pembacaan dari ESP32</small></div></div>
+                <span class="mini-tag">REAL-TIME</span>
+              </div>
+              <div class="chart-wrap"><canvas id="overviewSoilChart" aria-label="Grafik kelembapan tanah"></canvas></div>
+            </article>
+
+            <article class="system-summary panel">
+              <div class="summary-plant"><i class="bi bi-flower1"></i></div>
+              <div class="summary-copy"><small>KONDISI SISTEM</small><strong id="systemCondition">Menunggu data sensor</strong><span id="systemDescription">Data akan tampil setelah ESP32 mengirim pembacaan.</span></div>
+              <div class="summary-status"><span class="check-icon"><i class="bi bi-check-lg"></i></span><div><strong id="systemStatusTitle">Belum ada data</strong><small id="systemStatusDesc">Menunggu koneksi sensor</small></div></div>
+            </article>
+          </div>
+
+          <div class="side-column">
+            <article class="pump-card panel">
+              <div class="panel-heading">
+                <div><span class="panel-icon mint"><i class="bi bi-droplet-half"></i></span><div><h2>Kontrol Pompa</h2><small>Pengendalian manual</small></div></div>
+                <span class="mini-tag">MANUAL</span>
+              </div>
+              <button class="round-power" id="overviewPumpButton" aria-label="Ubah status pompa" aria-pressed="false"><i class="bi bi-power"></i></button>
+              <strong class="pump-state" id="overviewPumpState">PUMP UNKNOWN</strong>
+              <p id="overviewPumpHelp">Status pompa menunggu data ESP32.</p>
+              <span class="pump-feedback" id="overviewPumpFeedback">Perintah hanya dikirim saat Gateway terhubung.</span>
+            </article>
+
+            <article class="device-card panel">
+              <div class="panel-heading">
+                <div><span class="panel-icon green"><i class="bi bi-cpu"></i></span><div><h2>Status Perangkat</h2><small>Koneksi sistem</small></div></div>
+                <span class="status-pill offline" id="deviceOverall"><span class="dot"></span><span class="status-text">Offline</span></span>
+              </div>
+              <div class="device-row"><i class="bi bi-wifi"></i><span>ESP32 Node</span><strong id="espStatus">Offline</strong></div>
+              <div class="device-row"><i class="bi bi-hdd-network"></i><span>Gateway TCP (3000)</span><strong id="tcpStatus">Menunggu</strong></div>
+              <div class="device-row"><i class="bi bi-globe2"></i><span>Web Dashboard (8080)</span><strong id="wsStatus">Menghubungkan</strong></div>
+              <div class="device-row"><i class="bi bi-geo-alt"></i><span>IP ESP32</span><strong id="espIp">--</strong></div>
+            </article>
+          </div>
         </div>
-      </div>
-    </aside>
+      </section>
 
-    <main class="main-content">
-      <header class="topbar">
-        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open navigation"><i class="bi bi-list"></i></button>
-        <div class="breadcrumb-line"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong id="crumbTitle">Overview</strong></div>
-        <div class="topbar-actions">
-          <span class="connection"><span class="pulse-dot"></span> Demo environment</span>
-          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="Notifications"><i class="bi bi-bell"></i><span></span></button>
-          <div class="top-avatar">A</div>
+      <!-- MONITORING -->
+      <section class="page-view" id="page-monitoring">
+        <div class="page-title">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> SENSOR DATA</div><h1>Monitoring <em>Sensor</em></h1><p>Grafik pembacaan kelembapan tanah, suhu, dan kelembapan udara.</p></div>
+          <span class="live-label" id="monitorLive"><span class="dot"></span> MENUNGGU DATA</span>
         </div>
-      </header>
-
-      <div class="content-wrap">
-        <section class="page-view active" id="page-dashboard">
-          <div class="page-heading">
-            <div><div class="eyebrow"><span class="eyebrow-line"></span> SATURDAY, OCTOBER 24, 2026 <span class="demo-pill">DEMO DATA</span></div>
-              <h1>Ringkasan <em>sistem.</em></h1>
-              <p class="muted intro">Pantau kelembapan tanah, suhu udara, kelembapan udara, dan kendali penyiraman dalam satu tempat.</p></div>
-            <button class="btn btn-mint" data-page="irrigation"><i class="bi bi-droplet me-2"></i>Manage irrigation <i class="bi bi-arrow-up-right ms-2"></i></button>
+        <div class="range-toolbar">
+          <span>Rentang tampilan</span>
+          <div class="range-buttons" id="rangeButtons">
+            <button data-range="10" class="active">Terbaru</button>
+            <button data-range="30">30 data</button>
+            <button data-range="60">60 data</button>
           </div>
+        </div>
+        <div class="monitor-grid">
+          <article class="monitor-card panel">
+            <div class="monitor-card-head"><span class="metric-icon soil"><i class="bi bi-flower1"></i></span><div><h2>Kelembapan Tanah</h2><small>Soil Moisture</small></div><strong id="monitorSoil">--%</strong></div>
+            <div class="chart-wrap"><canvas id="soilChart"></canvas></div>
+          </article>
+          <article class="monitor-card panel">
+            <div class="monitor-card-head"><span class="metric-icon temp"><i class="bi bi-thermometer-half"></i></span><div><h2>Suhu Udara</h2><small>Temperature</small></div><strong id="monitorTemp">--°C</strong></div>
+            <div class="chart-wrap"><canvas id="tempChart"></canvas></div>
+          </article>
+          <article class="monitor-card panel">
+            <div class="monitor-card-head"><span class="metric-icon humid"><i class="bi bi-droplet"></i></span><div><h2>Kelembapan Udara</h2><small>Air Humidity</small></div><strong id="monitorHumidity">--%</strong></div>
+            <div class="chart-wrap"><canvas id="humidityChart"></canvas></div>
+          </article>
+        </div>
+        <div class="monitor-note"><i class="bi bi-info-circle"></i><span>Grafik menggunakan data yang diterima dashboard selama sesi berjalan. Data historis lama tidak otomatis tersedia setelah server dimulai ulang.</span></div>
+      </section>
 
-          <div class="hero-panel">
-            <div class="hero-copy">
-              <div class="hero-tag"><span class="live-dot"></span> GARDEN STATUS <span class="dot-sep">•</span> DEMO</div>
-              <h2>A little water.<br><span>A lot of life.</span></h2>
-              <p>Your garden is looking healthy. Soil moisture is within the target range, and your next watering window is scheduled for 16:30.</p>
-              <a href="#monitoring" data-page="monitoring" class="hero-link">Explore live conditions <i class="bi bi-arrow-up-right"></i></a>
-              <div class="hero-metrics"><div><small>ACTIVE ZONES</small><strong>03 <span>/ 04</span></strong></div><div><small>WATER SAVED</small><strong>18.4 <span>L this week</span></strong></div></div>
-            </div>
-            <div class="hero-art" aria-label="Decorative plant illustration">
-              <div class="sun-orb"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
-              <div class="plant-pot"><div class="soil"></div><div class="stem stem-a"></div><div class="stem stem-b"></div><div class="stem stem-c"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div><div class="leaf leaf-d"></div><div class="leaf leaf-e"></div><div class="leaf leaf-f"></div></div>
-              <div class="art-caption"><i class="bi bi-stars"></i> Small steps, thriving roots.</div>
-            </div>
+      <!-- PUMP -->
+      <section class="page-view" id="page-pump">
+        <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-line"></span> ACTUATOR CONTROL</div><h1>Kontrol <em>Pompa</em></h1><p>Atur penyiraman tanaman secara manual melalui ESP32.</p></div><span class="mini-tag">MODE MANUAL</span></div>
+        <div class="pump-page-grid">
+          <article class="pump-control-large panel">
+            <span class="panel-icon mint"><i class="bi bi-droplet-half"></i></span>
+            <button class="round-power large" id="pumpButton" aria-label="Ubah status pompa" aria-pressed="false"><i class="bi bi-power"></i></button>
+            <strong class="pump-state" id="pumpPageState">PUMP UNKNOWN</strong>
+            <p id="pumpPageHelp">Menunggu status pompa dari ESP32.</p>
+            <span class="pump-feedback" id="pumpFeedback">Pastikan ESP32 dan Gateway terhubung sebelum mengirim perintah.</span>
+          </article>
+          <div class="pump-info-column">
+            <article class="panel info-panel"><div class="panel-heading"><div><span class="panel-icon green"><i class="bi bi-cpu"></i></span><div><h2>Informasi Pompa</h2><small>Status aktuator</small></div></div></div>
+              <div class="info-line"><span>Status Pompa</span><strong id="pumpInfoState">Belum diketahui</strong></div>
+              <div class="info-line"><span>Mode Kontrol</span><strong>Manual</strong></div>
+              <div class="info-line"><span>Perangkat</span><strong>ESP32-01</strong></div>
+              <div class="info-line"><span>Perintah terakhir</span><strong id="lastPumpCommand">--</strong></div>
+            </article>
+            <article class="panel info-panel"><div class="panel-heading"><div><span class="panel-icon blue"><i class="bi bi-list-check"></i></span><div><h2>Log Kontrol</h2><small>Aktivitas perintah pompa</small></div></div></div>
+              <div class="log-list" id="pumpLogs"><div class="empty-state">Belum ada aktivitas kontrol.</div></div>
+            </article>
           </div>
+        </div>
+      </section>
 
-          <div class="section-head"><div><span class="section-kicker">RINGKASAN KONDISI</span><h2>Overview Sistem</h2></div><span class="updated-label"><span class="pulse-dot"></span> Sample values · not live</span></div>
-          <div class="stats-grid">
-            <article class="stat-card moisture-card"><div class="card-top"><span class="stat-icon mint"><i class="bi bi-moisture"></i></span><span class="trend positive"><i class="bi bi-arrow-down-right"></i> 4.2%</span></div><div class="stat-label">Average soil moisture</div><div class="stat-value" id="overviewAverageMoisture">58<span>%</span></div><div class="progress custom-progress"><div id="overviewMoistureBar" style="width:58%"></div></div><div class="stat-foot"><span>Target <span id="overviewCardTargetRange">50–70%</span></span><span class="good-text" id="overviewMoistureStatus">In range</span></div></article>
-            <article class="stat-card"><div class="card-top"><span class="stat-icon orange"><i class="bi bi-thermometer-half"></i></span><span class="small-tag">DHT22</span></div><div class="stat-label">Air temperature</div><div class="stat-value" id="overviewTemperature">--</div><div class="stat-sub">Live temperature · ESP32</div></article>
-            <article class="stat-card"><div class="card-top"><span class="stat-icon blue"><i class="bi bi-cloud-drizzle"></i></span><span class="small-tag">DHT22</span></div><div class="stat-label">Air humidity</div><div class="stat-value" id="overviewHumidity">--</div><div class="stat-sub">Live humidity · ESP32</div></article>
-            <article class="stat-card"><div class="card-top"><span class="stat-icon orange"><i class="bi bi-water"></i></span><span class="small-tag">TODAY</span></div><div class="stat-label">Water usage</div><div class="stat-value">12.8<span> L</span></div><div class="stat-sub"><i class="bi bi-arrow-down-right good-text"></i> 16% less than yesterday</div><div class="mini-bars"><i style="height:28%"></i><i style="height:42%"></i><i style="height:36%"></i><i style="height:63%"></i><i style="height:50%"></i><i style="height:80%"></i><i class="bar-active" style="height:58%"></i></div></article>
-            <article class="stat-card"><div class="card-top"><span class="stat-icon blue"><i class="bi bi-cpu"></i></span><span class="status-chip"><span></span> ONLINE</span></div><div class="stat-label">Connected devices</div><div class="stat-value">04<span> / 04</span></div><div class="device-mini"><span class="device-dot"></span><span class="device-dot"></span><span class="device-dot"></span><span class="device-dot"></span><small>All devices responding</small></div></article>
-            <article class="stat-card pump-stat"><div class="card-top"><span class="stat-icon lavender"><i class="bi bi-power"></i></span><span class="status-chip off" id="overviewPumpChip"><span></span> OFF</span></div><div class="stat-label">Water pump</div><div class="stat-value" id="overviewPumpValue">OFF</div><div class="stat-sub" id="overviewPumpDesc">Menunggu status pompa dari ESP32</div><button class="text-action" data-page="irrigation">Open pump controls <i class="bi bi-arrow-right"></i></button></article>
-          </div>
-
-          <div class="dashboard-lower">
-            <section class="panel chart-panel"><div class="panel-heading"><div><span class="section-kicker">TREN SENSOR TANAH</span><h3>Tren Kelembapan Tanah</h3><p class="muted small">Average reading across your garden zones</p></div><select id="chartRange" class="form-select range-select" aria-label="Chart time range"><option value="day">Today</option><option value="week">This week</option></select></div><div class="chart-legend"><span><i class="legend-dot mint-dot"></i> Moisture level</span><span class="legend-dash"></span> Target range
-            <strong id="overviewTargetRange">45–70%</strong></span></div><div class="chart-box"><canvas id="moistureChart"></canvas></div><div class="chart-footer"><span><span class="pulse-dot"></span> Demo sensor readings</span><span>Updated just now <i class="bi bi-info-circle"></i></span></div></section>
-            <section class="panel activity-panel"><div class="panel-heading"><div><span class="section-kicker">WHAT’S HAPPENING</span><h3>Recent activity</h3></div><a href="#history" data-page="history" class="subtle-link">View all <i class="bi bi-arrow-up-right"></i></a></div>
-              <div class="activity-list">
-                <div class="activity-item"><span class="activity-icon mint"><i class="bi bi-droplet"></i></span><div><strong>Watering cycle completed</strong><p>Zone A · Herb garden</p><small>Today, 14:14</small></div><span class="activity-state">DONE</span></div>
-                <div class="activity-item"><span class="activity-icon orange"><i class="bi bi-moisture"></i></span><div><strong>Moisture level updated</strong><p>Zone B · Raised bed</p><small>Today, 14:12</small></div></div>
-                <div class="activity-item"><span class="activity-icon blue"><i class="bi bi-wifi"></i></span><div><strong>Device connection stable</strong><p>ESP32 · Node 01</p><small>Today, 14:05</small></div><span class="activity-state online">ONLINE</span></div>
-                <div class="activity-item"><span class="activity-icon lavender"><i class="bi bi-calendar-check"></i></span><div><strong>Schedule confirmed</strong><p>Afternoon watering</p><small>Today, 13:30</small></div></div>
-              </div><div class="activity-note"><i class="bi bi-info-circle"></i> All activity shown here is sample data for the frontend prototype.</div>
-            </section>
-          </div>
-
-          <div class="bottom-grid">
-            <section class="panel zones-panel"><div class="panel-heading"><div><span class="section-kicker">ZONE BREAKDOWN</span><h3>How are your plants?</h3></div><a href="#monitoring" data-page="monitoring" class="subtle-link">All zones <i class="bi bi-arrow-up-right"></i></a></div>
-              <div class="zone-row" data-moisture="68"><div class="zone-plant plant-green"><i class="bi bi-flower1"></i></div><div class="zone-info"><strong>Herb garden <span class="zone-dot"></span></strong><small>Zone A · Sensor 01</small></div><div class="zone-reading"><strong>68%</strong><small>Moisture</small></div><div class="zone-bar"><span style="width:68%"></span></div><span class="zone-status">Healthy</span></div>
-              <div class="zone-row" data-moisture="54"><div class="zone-plant plant-orange"><i class="bi bi-flower2"></i></div><div class="zone-info"><strong>Raised bed <span class="zone-dot"></span></strong><small>Zone B · Sensor 02</small></div><div class="zone-reading"><strong>54%</strong><small>Moisture</small></div><div class="zone-bar"><span style="width:54%"></span></div><span class="zone-status">Healthy</span></div>
-              <div class="zone-row" data-moisture="39"><div class="zone-plant plant-blue"><i class="bi bi-tree"></i></div><div class="zone-info"><strong>Patio pots <span class="zone-dot warning"></span></strong><small>Zone C · Sensor 03</small></div><div class="zone-reading"><strong>39%</strong><small>Moisture</small></div><div class="zone-bar warning-bar"><span style="width:39%"></span></div><span class="zone-status needs-water">Needs water</span></div>
-            </section>
-            <section class="panel schedule-preview"><div class="panel-heading"><div><span class="section-kicker">UP NEXT</span><h3>Watering schedule</h3></div><a href="#schedule" data-page="schedule" class="subtle-link">Manage <i class="bi bi-arrow-up-right"></i></a></div><div class="next-schedule"><div class="schedule-time"><strong>16:30</strong><small>TODAY</small></div><div class="schedule-details"><strong>Afternoon refresh</strong><p>Herb garden + Patio pots</p><span><i class="bi bi-clock"></i> 4 minutes · Auto mode</span></div><div class="schedule-water"><i class="bi bi-droplet-half"></i></div></div><div class="schedule-foot"><span><i class="bi bi-calendar2-check"></i> 3 schedules active</span><span class="schedule-on">AUTOMATION ON</span></div></section>
-          </div>
-          <footer class="footer-note"><span>© 2026 SmartIrrigation</span><span>Frontend prototype <b>·</b> Demo values only</span></footer>
-        </section>
-
-        <section class="page-view" id="page-irrigation">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MANUAL CONTROLS <span class="demo-pill">DEMO MODE</span></div><h1>Irrigation <em>control.</em></h1><p class="muted intro">Test the control interface. These buttons only change the visual demo state—no real pump is connected.</p></div><span class="page-icon"><i class="bi bi-moisture"></i></span></div>
-          <div class="control-layout"><section class="panel pump-panel"><div class="panel-heading"><div><span class="section-kicker">MAIN PUMP</span><h3>Water pump control</h3></div><span id="pumpChip" class="status-chip off"><span></span> STANDBY</span></div><div class="pump-visual" id="pumpVisual"><div class="pump-rings"></div><div class="pump-circle"><i class="bi bi-power"></i></div></div><div class="pump-state"><strong id="pumpState">Pump is off</strong><p id="pumpDesc">Your irrigation system is standing by.</p></div><p class="control-disclaimer"><i class="bi bi-shield-check"></i> Safe demo control · UI only</p></section>
-          <section class="panel zone-control-panel"><div class="panel-heading"><div><span class="section-kicker">WATERING ZONES</span><h3>Choose a zone</h3></div><span class="muted small">3 available</span></div><div class="control-zone"><div class="zone-plant plant-green"><i class="bi bi-flower1"></i></div><div class="zone-info"><strong>Herb garden</strong><small>Zone A · 68% moisture</small></div><button class="zone-action" data-zone="Herb garden"><i class="bi bi-play-fill"></i></button></div><div class="control-zone"><div class="zone-plant plant-orange"><i class="bi bi-flower2"></i></div><div class="zone-info"><strong>Raised bed</strong><small>Zone B · 54% moisture</small></div><button class="zone-action" data-zone="Raised bed"><i class="bi bi-play-fill"></i></button></div><div class="control-zone"><div class="zone-plant plant-blue"><i class="bi bi-tree"></i></div><div class="zone-info"><strong>Patio pots</strong><small>Zone C · 39% moisture</small></div><button class="zone-action" data-zone="Patio pots"><i class="bi bi-play-fill"></i></button></div><div class="duration-control"><label for="durationRange">Watering duration <strong><span id="durationValue">4</span> min</strong></label><input type="range" class="form-range" min="1" max="15" value="4" id="durationRange"><div class="range-hints"><span>1 min</span><span>15 min</span></div></div><div id="controlFeedback" class="control-feedback">Select a zone to simulate a watering cycle.</div></section></div>
-        </section>
-
-        <section class="page-view" id="page-schedule">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> AUTOMATION <span class="demo-pill">DEMO DATA</span></div><h1>Watering <em>schedules.</em></h1><p class="muted intro">Plan watering windows around your plants’ needs.</p></div><button class="btn btn-mint" id="addSchedule"><i class="bi bi-plus-lg me-2"></i>New schedule</button></div>
-          <div class="schedule-summary-grid"><div class="summary-tile"><span>ACTIVE SCHEDULES</span><strong id="scheduleCount">03</strong><small>Across 3 zones</small></div><div class="summary-tile"><span>NEXT WATERING</span><strong>16:30</strong><small>Today · Afternoon refresh</small></div><div class="summary-tile"><span>WEEKLY ESTIMATE</span><strong>86 <small>L</small></strong><small>Based on demo usage</small></div></div>
-          <section class="panel schedule-list-panel"><div class="panel-heading"><div><span class="section-kicker">YOUR ROUTINE</span><h3>Upcoming schedules</h3></div></div><div class="schedule-list" id="scheduleList"><div class="schedule-entry"><div class="schedule-calendar"><strong>24</strong><small>OCT</small></div><div class="schedule-entry-main"><strong>Afternoon refresh</strong><p>Herb garden · Patio pots</p><span><i class="bi bi-clock"></i> Today, 16:30 · 4 min</span></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="schedule-entry"><div class="schedule-calendar"><strong>25</strong><small>OCT</small></div><div class="schedule-entry-main"><strong>Morning hydration</strong><p>Herb garden · Raised bed</p><span><i class="bi bi-clock"></i> Tomorrow, 07:00 · 6 min</span></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="schedule-entry"><div class="schedule-calendar"><strong>25</strong><small>OCT</small></div><div class="schedule-entry-main"><strong>Seedling mist</strong><p>Seedling tray</p><span><i class="bi bi-clock"></i> Tomorrow, 08:15 · 2 min</span></div><label class="switch"><input type="checkbox" checked><span></span></label></div></div></section>
-        </section>
-
-        <section class="page-view" id="page-devices">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HARDWARE <span class="demo-pill">SIMULATED</span></div><h1>Your connected <em>devices.</em></h1><p class="muted intro">A frontend inventory of the planned ESP32 and sensor setup.</p></div><button class="btn btn-outline-mint" id="scanDevices"><i class="bi bi-arrow-repeat me-2"></i>Scan devices</button></div>
-          <div class="device-grid"><article class="panel device-card"><div class="device-card-top"><span class="device-large-icon mint"><i class="bi bi-cpu"></i></span><span class="status-chip"><span></span> ONLINE</span></div><span class="section-kicker">CONTROLLER</span><h3>ESP32 Node 01</h3><p>Main controller · Wi-Fi</p><div class="device-meta"><span>Signal strength</span><strong>−54 dBm</strong></div><div class="signal-bars"><i></i><i></i><i></i><i></i><i class="dim"></i></div><div class="device-meta"><span>Uptime</span><strong>2d 04h 18m</strong></div></article><article class="panel device-card"><div class="device-card-top"><span class="device-large-icon blue"><i class="bi bi-moisture"></i></span><span class="status-chip"><span></span> ONLINE</span></div><span class="section-kicker">SENSOR 01</span><h3>Soil moisture A</h3><p>Herb garden · Analog input</p><div class="device-meta"><span>Last reading</span><strong>68%</strong></div><div class="progress custom-progress"><div style="width:68%"></div></div><div class="device-meta"><span>Last seen</span><strong>14:15:08</strong></div></article><article class="panel device-card"><div class="device-card-top"><span class="device-large-icon orange"><i class="bi bi-moisture"></i></span><span class="status-chip"><span></span> ONLINE</span></div><span class="section-kicker">SENSOR 02</span><h3>Soil moisture B</h3><p>Raised bed · Analog input</p><div class="device-meta"><span>Last reading</span><strong>54%</strong></div><div class="progress custom-progress"><div style="width:54%"></div></div><div class="device-meta"><span>Last seen</span><strong>14:15:06</strong></div></article><article class="panel device-card"><div class="device-card-top"><span class="device-large-icon lavender"><i class="bi bi-water"></i></span><span class="status-chip off"><span></span> STANDBY</span></div><span class="section-kicker">ACTUATOR</span><h3>Water pump relay</h3><p>Relay module · GPIO output</p><div class="device-meta"><span>Output state</span><strong id="devicePumpState">OFF</strong></div><div class="device-meta"><span>Controller</span><strong>ESP32 Node 01</strong></div></article></div>
-        </section>
-
-        
-<section class="page-view" id="page-monitoring">
-
-  <div class="page-heading compact-heading">
-    <div>
-      <div class="eyebrow">
-        <span class="eyebrow-line"></span>
-        SENSOR CENTER
-        <span class="demo-pill">DEMO DATA</span>
-      </div>
-      <h1>Garden <em>monitoring.</em></h1>
-      <p class="muted intro">
-        Monitoring kelembapan tanah, suhu udara, dan kelembapan udara.
-      </p>
+      <!-- DEVICES -->
+      <section class="page-view" id="page-devices">
+        <div class="page-title"><div><div class="eyebrow"><span class="eyebrow-line"></span> NETWORK & DEVICE</div><h1>Status <em>Perangkat</em></h1><p>Informasi koneksi perangkat dan komunikasi sistem SmartIrrigation.</p></div><span class="status-pill offline" id="devicesOverall"><span class="dot"></span><span class="status-text">Belum terhubung</span></span></div>
+        <div class="devices-grid">
+          <article class="panel esp-device-card"><div class="device-chip-art"><i class="bi bi-cpu"></i></div><div><span class="eyebrow">MICROCONTROLLER</span><h2>ESP32 Dev Module</h2><p>Node sensor dan pengendali pompa SmartIrrigation.</p><span class="status-pill offline" id="devicesEspStatus"><span class="dot"></span><span class="status-text">Offline</span></span></div></article>
+          <article class="panel network-panel"><div class="panel-heading"><div><span class="panel-icon green"><i class="bi bi-diagram-3"></i></span><div><h2>Komunikasi Sistem</h2><small>Status jalur komunikasi</small></div></div></div>
+            <div class="network-row"><i class="bi bi-wifi"></i><div><strong>ESP32 Wi-Fi</strong><small>Network A · 192.168.10.0/24</small></div><b id="wifiDeviceStatus">Menunggu</b></div>
+            <div class="network-row"><i class="bi bi-hdd-network"></i><div><strong>TCP Gateway</strong><small>Port 3000 · ESP32 ke Node.js</small></div><b id="tcpDeviceStatus">Menunggu</b></div>
+            <div class="network-row"><i class="bi bi-globe2"></i><div><strong>WebSocket Dashboard</strong><small>Port 8080 · Gateway ke browser</small></div><b id="wsDeviceStatus">Menghubungkan</b></div>
+            <div class="network-row"><i class="bi bi-pc-display"></i><div><strong>IP Gateway / Laptop</strong><small>Network C · Application Controller</small></div><b id="gatewayIp">192.168.20.10</b></div>
+            <div class="network-row"><i class="bi bi-cpu"></i><div><strong>IP ESP32</strong><small>Alamat node sensor</small></div><b id="devicesEspIp">--</b></div>
+          </article>
+        </div>
+      </section>
     </div>
-    <span class="page-icon">
-      <i class="bi bi-activity"></i>
-    </span>
-  </div>
-
-  <!-- Ringkasan Sensor -->
-  <div class="stats-grid two-stats">
-
-    <article class="stat-card">
-      <div class="stat-label">Average soil moisture</div>
-      <div class="stat-value" id="monitorAverageMoisture">
-        62<span>%</span>
-      </div>
-      <div class="stat-sub good-text" id="monitorMoistureStatus">
-        Within target range · Demo
-      </div>
-    </article>
-
-    <article class="stat-card">
-      <div class="stat-label">DHT temperature / humidity</div>
-      <div class="stat-value" id="monitorTemperature">
-        27.1<span>°C</span>
-      </div>
-      <div class="stat-sub">
-        Air humidity
-        <strong id="monitorHumidity">68% RH</strong>
-        · <span id="monitorDhtType">DHT11</span> · Demo
-      </div>
-    </article>
-
-  </div>
-
-  <!-- Grafik Kelembapan Tanah -->
-  <section class="panel full-chart-panel">
-    <div class="panel-heading">
-      <div>
-        <span class="section-kicker">SENSOR HISTORY</span>
-        <h3>Tren Kelembapan Tanah</h3>
-        <p class="muted small">
-          Target <strong id="monitorTargetRange">45–70%</strong>
-          · Data simulasi
-        </p>
-      </div>
-      <span class="demo-pill" id="monitorIntervalBadge">
-        SIMULATED · 5s
-      </span>
-    </div>
-
-    <div class="chart-box large-chart">
-      <canvas id="monitorChart"></canvas>
-    </div>
-  </section>
-
-  <!-- Tabel Pembacaan Sensor -->
-  <section class="panel table-panel">
-    <div class="panel-heading">
-      <div>
-        <span class="section-kicker">CONNECTED SENSORS</span>
-        <h3>Zone readings</h3>
-      </div>
-    </div>
-
-    <div class="table-responsive">
-      <table class="table custom-table">
-        <thead>
-          <tr>
-            <th>ZONE / SENSOR</th>
-            <th>MOISTURE</th>
-            <th>AIR TEMPERATURE (DHT)</th>
-            <th>AIR HUMIDITY (DHT)</th>
-            <th>STATUS</th>
-            <th>LAST UPDATE</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr class="monitor-zone-row" data-moisture="68">
-            <td>
-              <strong>Herb garden</strong>
-              <small>Zone A · Sensor 01</small>
-            </td>
-            <td>
-              <strong>68%</strong>
-              <div class="table-bar"><span style="width:68%"></span></div>
-            </td>
-            <td>26.4°C</td>
-            <td>66% RH</td>
-            <td><span class="table-status healthy">Healthy</span></td>
-            <td>14:15:08</td>
-          </tr>
-
-          <tr class="monitor-zone-row" data-moisture="54">
-            <td>
-              <strong>Raised bed</strong>
-              <small>Zone B · Sensor 02</small>
-            </td>
-            <td>
-              <strong>54%</strong>
-              <div class="table-bar"><span style="width:54%"></span></div>
-            </td>
-            <td>27.1°C</td>
-            <td>68% RH</td>
-            <td><span class="table-status healthy">Healthy</span></td>
-            <td>14:15:06</td>
-          </tr>
-
-          <tr class="monitor-zone-row" data-moisture="39">
-            <td>
-              <strong>Patio pots</strong>
-              <small>Zone C · Sensor 03</small>
-            </td>
-            <td>
-              <strong>39%</strong>
-              <div class="table-bar warning-bar"><span style="width:39%"></span></div>
-            </td>
-            <td>29.0°C</td>
-            <td>72% RH</td>
-            <td><span class="table-status warning">Needs water</span></td>
-            <td>14:15:02</td>
-          </tr>
-
-          <tr class="monitor-zone-row" data-moisture="72">
-            <td>
-              <strong>Seedling tray</strong>
-              <small>Zone D · Sensor 04</small>
-            </td>
-            <td>
-              <strong>72%</strong>
-              <div class="table-bar"><span style="width:72%"></span></div>
-            </td>
-            <td>25.8°C</td>
-            <td>64% RH</td>
-            <td><span class="table-status warning">Above target</span></td>
-            <td>14:14:58</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-</section>
-
-        <section class="page-view" id="page-settings">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM CONFIGURATION <span class="demo-pill">DEMO · LOCAL</span></div><h1>System <em>settings.</em></h1><p class="muted intro">Atur sensor, otomatisasi penyiraman, peringatan, dan penyimpanan data SmartIrrigation.</p></div><span class="page-icon"><i class="bi bi-sliders"></i></span></div>
-
-          <section class="settings-group panel">
-            <div class="settings-group-head"><span class="settings-icon mint"><i class="bi bi-moisture"></i></span><div><span class="section-kicker">01 · SENSOR CONFIGURATION</span><h3>Konfigurasi Sensor</h3><p class="muted small">Pilih jenis sensor dan interval pembacaan. Pengaturan ini masih simulasi.</p></div></div>
-            <div class="settings-grid">
-              <label class="setting-field">Jenis sensor DHT<select id="dhtType" class="form-select"><option value="DHT11">DHT11</option><option value="DHT22">DHT22</option></select><small>Sesuaikan dengan sensor yang terpasang.</small></label>
-              <label class="setting-field">Interval pembacaan<select id="sensorInterval" class="form-select"><option value="2">2 detik</option><option value="5" selected>5 detik</option><option value="10">10 detik</option><option value="30">30 detik</option></select><small>Jarak waktu antar pembacaan sensor.</small></label>
-              <label class="setting-field">Kalibrasi kelembapan tanah (%)<input id="soilCalibration" class="form-control" type="number" min="-50" max="50" value="0"><small>Offset koreksi hasil sensor, rentang -50 sampai 50.</small></label>
-            </div>
-          </section>
-
-          <section class="settings-group panel">
-            <div class="settings-group-head"><span class="settings-icon blue"><i class="bi bi-droplet-half"></i></span><div><span class="section-kicker">02 · IRRIGATION AUTOMATION</span><h3>Otomatisasi Penyiraman</h3><p class="muted small">Atur ambang kelembapan dan perilaku pompa.</p></div></div>
-            <div class="settings-grid">
-              <label class="setting-field">Kelembapan minimum (%)<input id="minMoisture" class="form-control" type="number" min="0" max="100" value="45"><small>Penyiraman dapat dimulai saat tanah di bawah nilai ini.</small></label>
-              <label class="setting-field">Kelembapan maksimum (%)<input id="maxMoisture" class="form-control" type="number" min="0" max="100" value="70"><small>Batas atas target kelembapan tanah.</small></label>
-              <label class="setting-field">Durasi penyiraman<input id="wateringDuration" class="form-control" type="number" min="1" max="30" value="4"><small>Durasi simulasi dalam menit (1–30).</small></label>
-              <label class="setting-field">Jeda pompa<input id="pumpCooldown" class="form-control" type="number" min="1" max="60" value="5"><small>Jeda minimum antar siklus dalam menit.</small></label>
-            </div>
-            <div class="settings-row"><div class="settings-copy"><strong>Mode otomatis</strong><p>Izinkan sistem menjalankan jadwal penyiraman otomatis (simulasi).</p></div><label class="switch"><input type="checkbox" id="autoToggle" checked><span></span></label></div>
-          </section>
-
-          <section class="settings-group panel">
-            <div class="settings-group-head"><span class="settings-icon orange"><i class="bi bi-bell"></i></span><div><span class="section-kicker">03 · NOTIFICATIONS & ALERTS</span><h3>Peringatan Sistem</h3><p class="muted small">Tentukan kondisi yang perlu ditandai sebagai peringatan.</p></div></div>
-            <div class="settings-grid">
-              <label class="setting-field">Peringatan suhu tinggi (°C)<input id="tempAlert" class="form-control" type="number" min="0" max="80" value="35"></label>
-              <label class="setting-field">Peringatan kelembapan udara (%)<input id="humidityAlert" class="form-control" type="number" min="0" max="100" value="85"></label>
-            </div>
-            <div class="settings-row"><div class="settings-copy"><strong>Peringatan kelembapan tanah rendah</strong><p>Tandai zona ketika kelembapan tanah berada di bawah batas minimum.</p></div><label class="switch"><input type="checkbox" id="alertToggle" checked><span></span></label></div>
-            <div class="settings-row"><div class="settings-copy"><strong>Peringatan sensor tidak merespons</strong><p>Tampilkan notifikasi jika pembacaan sensor terputus (simulasi).</p></div><label class="switch"><input type="checkbox" id="sensorAlertToggle" checked><span></span></label></div>
-          </section>
-
-          <section class="settings-group panel">
-            <div class="settings-group-head"><span class="settings-icon lavender"><i class="bi bi-database"></i></span><div><span class="section-kicker">04 · DATA & SYSTEM</span><h3>Penyimpanan Data</h3><p class="muted small">Atur interval pencatatan data pada prototipe.</p></div></div>
-            <div class="settings-grid">
-              <label class="setting-field">Interval data logging<select id="loggingInterval" class="form-select"><option value="30">30 detik</option><option value="60" selected>1 menit</option><option value="300">5 menit</option><option value="900">15 menit</option></select><small>Pengaturan untuk tahap integrasi backend.</small></label>
-              <div class="setting-field"><span class="field-label">Tampilan</span><div class="setting-value">Dark mode <i class="bi bi-moon-stars"></i></div><small>Tema premium navy dan mint.</small></div>
-            </div>
-            <div class="settings-actions"><button class="btn btn-mint" id="saveSettings"><i class="bi bi-check2-circle me-2"></i>Simpan Pengaturan</button><button class="btn btn-outline-mint" id="resetSettings" type="button">Reset default</button><span id="settingsFeedback" class="muted small" role="status">Pengaturan demo disimpan di browser ini.</span></div>
-            <div class="settings-disclaimer"><i class="bi bi-info-circle"></i> Pengaturan saat ini disimpan secara lokal di browser (localStorage). Belum mengubah konfigurasi ESP32 atau mengendalikan pompa fisik.</div>
-          </section>
-        </section>
-
-        <section class="page-view" id="page-help">
-          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DOCUMENTATION</div><h1>Help <em>center.</em></h1><p class="muted intro">Quick notes for the SmartIrrigation frontend prototype.</p></div><span class="page-icon"><i class="bi bi-life-preserver"></i></span></div>
-          <div class="help-grid"><article class="panel help-card"><span class="help-number">01</span><i class="bi bi-display"></i><h3>Demo dashboard</h3><p>Overview cards, chart, zone health, and recent activity use sample values so you can present the interface without hardware.</p></article><article class="panel help-card"><span class="help-number">02</span><i class="bi bi-droplet-half"></i><h3>Pump controls</h3><p>The pump toggle and zone actions only update the browser UI. They do not switch a physical relay or communicate with ESP32.</p></article><article class="panel help-card"><span class="help-number">03</span><i class="bi bi-hdd-network"></i><h3>Backend integration</h3><p>Stage 2 can connect the UI to a Node.js TCP server on port 3000 and HTTP/WebSocket on port 8080.</p></article></div>
-          <section class="panel help-note"><i class="bi bi-info-circle"></i><div><strong>Important: no backend yet</strong><p>All charts, sensors, devices, activity, and controls are illustrative. The interface is ready to be connected to your real data source in a later stage.</p></div></section>
-        </section>
-      </div>
-    </main>
-  </div>
-  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast custom-toast" role="status"><div class="toast-body"><i class="bi bi-info-circle me-2"></i><span id="toastText">Demo interaction</span><button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast"></button></div></div></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="js/app.js"></script>
+    <footer class="footer"><span>SMARTIRRIGATION · ESP32 IoT MONITORING</span><span id="footerConnection">Menunggu koneksi perangkat</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js"></script>
 </body>
 </html>
